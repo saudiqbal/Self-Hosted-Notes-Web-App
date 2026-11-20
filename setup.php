@@ -3,6 +3,8 @@
 $password='';
 
 $fresh='1';
+// Change variables
+$filePath = 'setup.php';
 if($fresh=='1')
 {
 	// Password Generator
@@ -13,8 +15,6 @@ if($fresh=='1')
 	foreach (str_split($bytes) as $byte) {
 	$result .= $chars[ord($byte) % $count];
 	}
-	// Change variables
-	$filePath = 'setup.php';
 	$content = file_get_contents($filePath);
 	// Map variable names to their exact new string values
 	$replacements = [
