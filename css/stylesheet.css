@@ -1,3 +1,6 @@
+html {
+scrollbar-gutter: stable;
+}
 body {
 font-family: 'Open Sans', sans-serif;
 minwidth: 100%;
