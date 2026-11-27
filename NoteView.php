@@ -56,11 +56,11 @@ $NoteStarred = $item['S'];
 }
 if($NoteStarred == '1')
 {
-$NoteStarred = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#FFD700" stroke="#ffa5a5" stroke-width="1"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" /></svg>';
+$NoteStarred = '<svg width="20" height="20" style="display: inline-block;vertical-align: middle;transform: translateY(-1px);" viewBox="0 0 24 24" fill="#FFD700" stroke="#ffa5a5" stroke-width="1"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" /></svg>';
 }
 else
 {
-$NoteStarred = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#000" stroke="#FFD700" stroke-width="1"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" /></svg>';
+$NoteStarred = '<svg width="20" height="20" style="display: inline-block;vertical-align: middle;transform: translateY(-1px);" viewBox="0 0 24 24" fill="#000" stroke="#FFD700" stroke-width="1"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" /></svg>';
 }
 /**
 * Retrieves all assigned tag strings for a single article.
@@ -108,12 +108,19 @@ draggable: true
 <body class="line-numbers">
 <div class='all'>
 <div class='admin-header'>
-<div class='header-text'>
-<span class="header-title"><a href="./"><?php echo $Title; echo '</a>'; echo ' <a href="NoteBookView.php?NoteBookView='.$NoteBookID.'"><svg width="14" height="14" viewBox="0 0 100 100"><polygon fill="#fff" points="20,15 80,50 20,85" /></svg> '. $row['NoteBook_name'];?></a></span>
-<div class='header-greet'>
-<a href='NoteStarToggle.php?NoteID=<?php echo $NoteID; ?>' title="Add / Remove Star" style="text-decoration:none;color:#7ebcff;margin-right: 20px;"><?php echo $NoteStarred;?></a> <a href='NoteEdit.php?NoteID=<?php echo $NoteID; ?>' title="Edit" style="text-decoration:none;color:#7ebcff;margin-right: 20px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-edit"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></a><a id="modal-1" onclick="modalfunction(); return false;" title="Delete" style="color:#FF0000;text-decoration:none;margin-right: 20px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg></a>
-</div>
-</div>
+<span class='header-text'>
+<a href="./"><?php echo $Title; echo '</a>'; echo ' <a href="NoteBookView.php?NoteBookView='.$NoteBookID.'"><svg width="14" height="14" viewBox="0 0 100 100"><polygon fill="#fff" points="20,15 80,50 20,85" /></svg> '. $row['NoteBook_name'];?></a>
+</span>
+<!-- Mobile Toggle -->
+<input type="checkbox" id="menu-toggle" class="menu-toggle">
+<label for="menu-toggle" class="hamburger"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="18" x2="20" y2="18" /></svg></label>
+<!-- Menu Items -->
+<ul class="nav-links">
+<li><a href='NoteStarToggle.php?NoteID=<?php echo $NoteID; ?>' title="Add / Remove Star" style="text-decoration:none;color:#7ebcff;"><?php echo $NoteStarred;?></a></li>
+<li><a href='NoteEdit.php?NoteID=<?php echo $NoteID; ?>' title="Edit" style="text-decoration:none;color:#7ebcff;"><svg width="20" height="20" style="display: inline-block;vertical-align: middle;transform: translateY(-1px);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-edit"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></a></li>
+<li><a id="modal-1" onclick="modalfunction(); return false;" title="Delete" style="color:#FF0000;text-decoration:none;"><svg width="20" height="20" style="display: inline-block;vertical-align: middle;transform: translateY(-1px);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg></a></li>
+<li><a href="#"><a href='' class='logout-btn'><svg width="14" height="14" viewBox="0 0 24 24"><path fill="#fff" d="M14 12h-4v-12h4v12zm4.213-10.246l-1.213 1.599c2.984 1.732 5 4.955 5 8.647 0 5.514-4.486 10-10 10s-10-4.486-10-10c0-3.692 2.016-6.915 5-8.647l-1.213-1.599c-3.465 2.103-5.787 5.897-5.787 10.246 0 6.627 5.373 12 12 12s12-5.373 12-12c0-4.349-2.322-8.143-5.787-10.246z"/></svg></a></a></li>
+</ul>
 </div>
 <div class='admin-sidebar'>
 <nav class="nav-items"><form action="./NoteSearch.php" method="POST" style="vertical-align: middle;line-height: 16px;"><input name="search" placeholder='Search...' class='search-input' type='search' autocomplete="off"></form></nav>

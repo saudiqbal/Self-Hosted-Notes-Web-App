@@ -41,9 +41,9 @@ $NoteTags = getTagCloud($db);
 <body>
 <div class='all'>
 <div class='admin-header'>
-<div class='header-text'>
-<div class='header-left-block'><span class="header-title"><a href="./"><?php echo $Title;?></a> <svg width="14" height="14" viewBox="0 0 100 100"><polygon fill="#fff" points="20,15 80,50 20,85" /></svg> Starred Notes And Tags <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFD700" stroke="#ffa5a5" stroke-width="1" style="vertical-align: middle;line-height: 20px;transform: translateY(-1px);"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" /></svg></span></div>
-</div>
+<span class='header-text'>
+<a href="./"><?php echo $Title;?></a> <svg width="14" height="14" viewBox="0 0 100 100"><polygon fill="#fff" points="20,15 80,50 20,85" /></svg> Starred Notes And Tags <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFD700" stroke="#ffa5a5" stroke-width="1" style="vertical-align: middle;line-height: 20px;transform: translateY(-1px);"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" /></svg>
+</span>
 </div>
 <div class='admin-sidebar'>
 <nav class="nav-items"><form action="./NoteSearch.php" method="POST" style="vertical-align: middle;line-height: 16px;"><input name="search" placeholder='Search...' class='search-input' type='search' autocomplete="off"></form></nav>

@@ -56,9 +56,9 @@ function GlobalXSSFilter($param)
 <body>
 <div class='all'>
 <div class='admin-header'>
-<div class='header-text'>
-<span class="header-title"><a href="./"><?php echo $Title;?></a></span>
-</div>
+<span class='header-text'>
+<a href="./"><?php echo $Title;?></a>
+</span>
 </div>
 <div class='admin-sidebar'>
 <nav class="nav-items"><form action="./NoteSearch.php" method="POST" style="vertical-align: middle;line-height: 16px;"><input name="search" placeholder='Search...' class='search-input' type='search' autocomplete="off"></form></nav>

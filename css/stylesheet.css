@@ -13,56 +13,92 @@ background: #101010;
 width: 175px;
 height: 100%;
 position: fixed;
-z-index: -1;
 background-color: #111;
 overflow-x: hidden;
-padding-top: 20px;
-z-index: 1000;
-top:25px;
+padding-top: 0px;
+z-index: 1;
+top:40px;
 text-align: right;
-line-height: 16px;
 }
 .admin-header {
-background: #101010;
-padding: 10px 16px 10px 0px;
-height: 20px;
-position: fixed;
-top: 0;
-left: 0;
-width: 100%;
-z-index: 2000;
-line-height: 20px;
-}
-.header-left-block {
-display: inline-flex;
-flex-wrap: wrap;
+display: flex;
+justify-content: space-between;
 align-items: center;
-float: left;
-line-height: 20px;
-}
-.header-greet {
 background: #101010;
-display: inline-block;
-float: right;
-flex-wrap: wrap;
+padding: 0px;
+position: relative;
+z-index: 2;
+line-height: 40px;
+height: 40px;
 }
-.header-title {
-font-weight: bold;
+/* Horizontal Menu with Fluid Squeeze START */
+.nav-links {
+display: flex;
+list-style: none;
+/* Gap squeezes smoothly between 4px and 24px based on viewport width */
+gap: clamp(4px, 2vw, 24px);
+}
+.nav-links a {
+display: block;
+color: #fff;
+text-decoration: none;
+/* Horizontal padding squeezes smoothly between 8px and 16px */
+padding: 0px clamp(8px, 1.5vw, 16px);
+font-size: clamp(0.875rem, 1.2vw, 1rem);
+white-space: nowrap; /* Keeps text on one line while squeezing */
+}
+.nav-links a:hover {
+background: #444;
+}
+/* Desktop Sub-menu Dropdown */
+.has-dropdown {
+position: relative;
+}
+.dropdown {
+display: none;
+position: absolute;
+top: 100%;
+left: 0;
+background: #333;
+list-style: none;
+min-width: 160px;
+z-index: 3;
+}
+.nav-links ul {
+list-style-type: none;
+padding: 0px;
+}
+.nav-links ul a {
+padding: 0px;
+}
+.has-dropdown:hover .dropdown {
+display: block;
+}
+/* Hide Mobile Toggle on Desktop */
+.menu-toggle,
+.hamburger {
+display: none;
+}
+/* Horizontal Menu with Fluid Squeeze END */
+h3 {
 margin: 0;
 display: inline-block;
 color: #fff;
 }
 .header-text {
-background: #101010;
 color: #fff;
 padding-left: 16px;
-line-height: 20px;
+flex-shrink: 0;
+font-size: 1.3rem;
+font-weight: 500;
 }
 .logout-btn {
 vertical-align:middle;
-padding: 12px 24px;
+text-align:center;
+padding: 10px 10px;
+width: 30px;
 color: #fff;
-background: #4444;
+background: #2c2c2c;
 box-shadow: 0px 0px 4px rgba(0,0,0) inset;
 }
 .submenu{
@@ -106,8 +142,7 @@ box-shadow: 0px 0px 4px rgba(0,0,0) inset;
 .center-content {
 width: auto;
 padding-left: 165px;
-z-index: -1000;
-padding-top: 20px;
+z-index: 1;
 margin: 20px;
 }
 .center-content > p > a {
@@ -827,42 +862,25 @@ padding: 5px;
 min-width: 150px;
 }
 @media screen and (max-width: 640px) {
-.admin-sidebar {
-display: inline-block;
-width: 100%;
-position: relative;
-top:-5px;
-text-align: center;
-padding-top: 20px;
+.all {
+display: flex;
+flex-direction: column;
 }
 .admin-header {
-display: inline-block;
-background: #101010;
-position: relative;
-padding: 10px 0px 10px 0px;
+order: 1;
 }
-.header-greet {
-padding: 0px;
-margin: 0px;
+.admin-sidebar {
 width: 100%;
-}
-.header-text {
-padding: 0px;
-margin: 0px;
+height: fit-content;
+text-align: center;
+position: relative;
+order: 3;
 }
 .center-content {
 width: 100%;
 padding: 0px;
 margin: 0px;
-}
-.all-border {
-border: 0px;
-width: 100%;
-padding: 5px;
-box-sizing:border-box;
--moz-box-sizing:border-box;
--webkit-box-sizing:border-box;
--ms-box-sizing:border-box;
+order: 2;
 }
 .row-container .card {
 width: 100%;
@@ -898,6 +916,59 @@ box-shadow: 0 0 25px #FF9633;
 -webkit-border-radius: 0px 0px 5px 5px;
 -moz-border-radius: 0px 0px 5px 5px;
 border-radius: 0px 0px 5px 5px;
+}
+.all-border {
+border: 0px;
+width: 100%;
+padding: 5px;
+box-sizing:border-box;
+-moz-box-sizing:border-box;
+-webkit-box-sizing:border-box;
+-ms-box-sizing:border-box;
+}
+.hamburger {
+display: block;
+font-size: 1rem;
+cursor: pointer;
+padding: 10px;
+color: #fff;
+}
+.nav-links {
+display: none;
+flex-direction: column;
+position: absolute;
+top: 50%;
+left: 0;
+width: 100%;
+background: #222;
+gap: 0;
+list-style-type: none;
+padding: 0px;
+}
+.nav-links a[title]::after {
+content: " (" attr(title) ")";
+font-size: 0.85em;
+color: #666;
+}
+/* Show menu when checkbox is checked */
+.menu-toggle:checked ~ .nav-links {
+display: flex;
+}
+.nav-links a {
+padding: 0px 20px;
+border-top: 1px solid #333;
+}
+.nav-links ul a {
+padding: 0px 25px;
+}
+/* Indent mobile sub-menu */
+.dropdown {
+position: static;
+background: #2a2a2a;
+padding-left: 20px;
+}
+.logout-btn {
+width: 100%;
 }
 }
 @media print {
