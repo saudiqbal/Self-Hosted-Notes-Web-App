@@ -51,10 +51,10 @@ white-space: nowrap; /* Keeps text on one line while squeezing */
 background: #444;
 }
 /* Desktop Sub-menu Dropdown */
-.has-dropdown {
+.nav-links-has-dropdown {
 position: relative;
 }
-.dropdown {
+.nav-links-dropdown {
 display: none;
 position: absolute;
 top: 100%;
@@ -71,7 +71,7 @@ padding: 0px;
 .nav-links ul a {
 padding: 0px;
 }
-.has-dropdown:hover .dropdown {
+.nav-links-has-dropdown:hover .nav-links-dropdown {
 display: block;
 }
 /* Hide Mobile Toggle on Desktop */
@@ -869,6 +869,12 @@ flex-direction: column;
 .admin-header {
 order: 1;
 }
+.header-text {
+color: #fff;
+padding-left: 0px;
+flex-shrink: 0;
+font-size: 3vw;
+}
 .admin-sidebar {
 width: 100%;
 height: fit-content;
@@ -962,7 +968,7 @@ border-top: 1px solid #333;
 padding: 0px 25px;
 }
 /* Indent mobile sub-menu */
-.dropdown {
+.nav-links-dropdown {
 position: static;
 background: #2a2a2a;
 padding-left: 20px;
