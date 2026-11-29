@@ -615,7 +615,7 @@ cursor: pointer;
 }
 .dropbtnClickable::after {
 display: inline-block;
-content: "\25BE";
+content: "\25BE\FE0E";
 transition: transform 0.3s;
 }
 .dropdownClickable {
