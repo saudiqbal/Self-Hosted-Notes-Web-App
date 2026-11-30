@@ -3,22 +3,24 @@
 $password='';
 
 $fresh='1';
-// Change variables
-$filePath = 'setup.php';
+require_once __DIR__ . '/config.php';
+$filePath = $_SERVER["PHP_SELF"];
+$fileFullPath = __FILE__;
+function generatePassword(int $password_length = 16): string {
+	$password_chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+	$password_maxIndex = strlen($password_chars) - 1;
+	$password_generated = '';
+	for ($password_i = 0; $password_i < $password_length; $password_i++) {
+		$password_generated .= $password_chars[random_int(0, $password_maxIndex)];
+	}
+	return $password_generated;
+}
 if($fresh=='1')
 {
-	// Password Generator
-	$chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
-	$count = strlen($chars);
-	$bytes = random_bytes(32);
-	$result = '';
-	foreach (str_split($bytes) as $byte) {
-	$result .= $chars[ord($byte) % $count];
-	}
-	$content = file_get_contents($filePath);
+	$content = file_get_contents($fileFullPath);
 	// Map variable names to their exact new string values
 	$replacements = [
-	'password' => $result,
+	'password' => generatePassword(32),
 	'fresh' => '0'
 	];
 	// Build regex patterns to find '$variable_name = ...' and replace values
@@ -28,7 +30,7 @@ if($fresh=='1')
 		$content = preg_replace($pattern, '${1}' . $newValue . '${3}', $content);
 	}
 // Update the configuration file safely
-file_put_contents($filePath, $content);
+file_put_contents($fileFullPath, $content);
 }
 $error = '1';
 $login = '0';
@@ -38,16 +40,15 @@ $login = '1';
 }
 if($login == '1')
 {
-$message = '<div style="text-align: center;">Create New SQLite Database</div><div style="text-align: center;margin: 50px;"><a href="setup.php?password='.$password.'&setup=true" style="color:#000;background-color: #f44336;padding: 10px 24px;border-radius: 4px;cursor: default;text-decoration: none;">Continue</a> <a href="./" style="color:#000;background-color: #4CAF50;padding: 10px 24px;border-radius: 4px;cursor: default;text-decoration: none;">Cancel</a></div>';
+$message = '<div style="text-align: center;">Create New SQLite Database</div><div style="text-align: center;margin: 50px;"><a href="'.$filePath.'?password='.$password.'&setup=true" style="color:#000;background-color: #f44336;padding: 10px 24px;border-radius: 4px;cursor: default;text-decoration: none;">Continue</a> <a href="./" style="color:#000;background-color: #4CAF50;padding: 10px 24px;border-radius: 4px;cursor: default;text-decoration: none;">Cancel</a></div>';
 if (isset($_GET['setup']))
 {
 	$setup = $_GET['setup'];
 	if($setup == "true")
 	{
-		require_once __DIR__ . '/config.php';
 		if (file_exists($db_filename))
 		{
-			$message = "<div style=\"text-align: center;margin: 25px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\"><path style=\"fill:#ff5500\" d=\"M19.64 16.36 11.53 2.3A1.85 1.85 0 0 0 10 1.21 1.85 1.85 0 0 0 8.48 2.3L.36 16.36C-.48 17.81.21 19 1.88 19h16.24c1.67 0 2.36-1.19 1.52-2.64zM11 16H9v-2h2zm0-4H9V6h2z\"/></svg> SQLite Database file already exists.</div><div style=\"text-align: center;margin: 25px;\">You can delete the existing SQLite Database file and recreate the database, you will lose all your existing data forever if you choose to continue.</div><div style=\"text-align: center;margin: 50px;\"><a href=\"setup.php?password=$password&setup=true&delete=true\" style=\"color:#000;background-color: #f44336;padding: 10px 24px;border-radius: 4px;cursor: default;text-decoration: none;\">Delete and continue</a> <a href=\"./\" style=\"color:#000;background-color: #4CAF50;padding: 10px 24px;border-radius: 4px;cursor: default;text-decoration: none;\">Cancel</a></div>";
+			$message = "<div style=\"text-align: center;margin: 25px;\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\"><path style=\"fill:#ff5500\" d=\"M19.64 16.36 11.53 2.3A1.85 1.85 0 0 0 10 1.21 1.85 1.85 0 0 0 8.48 2.3L.36 16.36C-.48 17.81.21 19 1.88 19h16.24c1.67 0 2.36-1.19 1.52-2.64zM11 16H9v-2h2zm0-4H9V6h2z\"/></svg> SQLite Database file already exists.</div><div style=\"text-align: center;margin: 25px;\">You can delete the existing SQLite Database file and recreate the database, you will lose all your existing data forever if you choose to continue.</div><div style=\"text-align: center;margin: 50px;\"><a href=\"$filePath?password=$password&setup=true&delete=true\" style=\"color:#000;background-color: #f44336;padding: 10px 24px;border-radius: 4px;cursor: default;text-decoration: none;\">Delete and continue</a> <a href=\"./\" style=\"color:#000;background-color: #4CAF50;padding: 10px 24px;border-radius: 4px;cursor: default;text-decoration: none;\">Cancel</a></div>";
 			$error = '1';
 			if (isset($_GET['delete']))
 			{
@@ -68,13 +69,14 @@ if (isset($_GET['setup']))
 				$db = new PDO("sqlite:$db_filename");
 				$db->setAttribute(PDO::ATTR_EMULATE_PREPARES, false);
 				$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+				$db->exec('PRAGMA journal_mode = WAL;');
 				$db->exec('PRAGMA foreign_keys = ON;');
 				$db->exec("CREATE TABLE NoteBook (NoteBook_id INTEGER PRIMARY KEY AUTOINCREMENT, NoteBook_name TEXT NOT NULL)");
 				$db->exec("CREATE TABLE Notes (Notes_id INTEGER PRIMARY KEY AUTOINCREMENT, Notes_name TEXT NOT NULL, Notes_content TEXT NOT NULL, Notes_TimeStamp TEXT, Notes_TimeStamp_Modified TEXT, NoteBook_id INTEGER, S TEXT, FOREIGN KEY (NoteBook_id) REFERENCES NoteBook(NoteBook_id) ON DELETE CASCADE)");
 				$db->exec("CREATE TABLE tags (id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT NOT NULL UNIQUE)");
 				$db->exec("CREATE TABLE article_tags (article_id INTEGER, tag_id INTEGER, PRIMARY KEY (article_id, tag_id), FOREIGN KEY (article_id) REFERENCES Notes(Notes_id) ON DELETE CASCADE, FOREIGN KEY (tag_id) REFERENCES tags(id) ON DELETE CASCADE)");
 				$db->exec("CREATE INDEX idx_article_tags_tag ON article_tags(tag_id)");
-				$message = "<div style=\"text-align: center;\">Database Created</div><div style=\"text-align: center;margin: 25px;\"><a href=\"./\" style=\"color:#000;background-color: #4CAF50;padding: 10px 24px;border-radius: 4px;cursor: default;text-decoration: none;\">Continue</a></div>\n";
+				$message = "<div style=\"text-align: center;\">Database Created</div><div style=\"text-align: center;margin: 25px;\"><a href=\"".$filePath."\" style=\"color:#000;background-color: #4CAF50;padding: 10px 24px;border-radius: 4px;cursor: default;text-decoration: none;\">Continue</a></div>\n";
 				$db = NULL;
 			}
 			catch(PDOException $e)
